@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Торговый зал - Интернет-магазин</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #d32f2f;
+            --primary-dark: #b71c1c;
+            --secondary: #ff9800;
+            --secondary-dark: #f57c00;
+            --accent: #ff5722;
+            --background: #ffffff;
+            --surface: #f5f5f5;
+            --text-primary: #212121;
+            --text-secondary: #757575;
+            --border: #e0e0e0;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        .dark-theme {
+            --primary: #f44336;
+            --primary-dark: #d32f2f;
+            --secondary: #ff9800;
+            --secondary-dark: #f57c00;
+            --accent: #ff5722;
+            --background: #121212;
+            --surface: #1e1e1e;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --border: #333333;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: var(--surface);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 20px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid var(--border);
+            border-radius: 30px;
+            background: var(--background);
+            color: var(--text-primary);
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .search-bar button {
+            position: absolute;
+            right: 8px;
+            top: 8px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .action-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 8px;
+            border-radius: var(--radius);
+            position: relative;
+        }
+
+        .action-btn:hover {
+            color: var(--primary);
+            background: var(--background);
+        }
+
+        .action-btn i {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .action-btn span {
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle {
+            background: var(--background);
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-primary);
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--primary);
+        }
+
+        /* Navigation */
+        .main-nav {
+            padding: 15px 0;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .nav-tab {
+            padding: 10px 20px;
+            background: var(--background);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+            font-weight: 500;
+        }
+
+        .nav-tab:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .nav-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 60px 0;
+            margin: 30px 0;
+            border-radius: var(--radius);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            margin-left: 15px;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* Products Section */
+        .section {
+            margin: 40px 0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .view-all {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .view-all:hover {
+            gap: 12px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .product-image {
+            height: 200px;
+            background: var(--background);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            max-width: 80%;
+            max-height: 80%;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-actions {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            opacity: 0;
+            transform: translateX(10px);
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-actions {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .action-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--background);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-secondary);
+            box-shadow: var(--shadow);
+        }
+
+        .action-icon:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .action-icon.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .stars {
+            color: var(--secondary);
+        }
+
+        .rating-count {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .current-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .old-price {
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-decoration: line-through;
+        }
+
+        .discount {
+            background: var(--accent);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .add-to-cart:hover {
+            background: var(--primary-dark);
+        }
+
+        .add-to-cart.added {
+            background: var(--secondary);
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin: 30px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .admin-panel h2 {
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .admin-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background: var(--background);
+            color: var(--text-primary);
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 40px 0 20px;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 15px;
+            font-size: 18px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .social-link {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--background);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+            border: 1px solid var(--border);
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: var(--surface);
+            border-radius: var(--radius);
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--primary);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--surface);
+            color: var(--text-primary);
+            padding: 15px 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            z-index: 3000;
+            transform: translateX(100%);
+            opacity: 0;
+            transition: var(--transition);
+            border-left: 4px solid var(--primary);
+            max-width: 300px;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .toast.success {
+            border-left-color: #4caf50;
+        }
+
+        .toast.error {
+            border-left-color: #f44336;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .search-bar {
+                margin: 0;
+                max-width: 100%;
+            }
+            
+            .admin-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .user-actions .action-btn span {
+                display: none;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <a href="#" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <div class="logo-text">Торговый зал</div>
+                </a>
+                
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Поиск товаров...">
+                    <button id="searchBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                
+                <div class="user-actions">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="action-btn" id="wishlistBtn">
+                        <i class="far fa-heart"></i>
+                        <span>Избранное</span>
+                        <span class="badge" id="wishlistCount">0</span>
+                    </button>
+                    <button class="action-btn" id="cartBtn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Корзина</span>
+                        <span class="badge" id="cartCount">0</span>
+                    </button>
+                    <button class="action-btn" id="adminBtn">
+                        <i class="fas fa-cog"></i>
+                        <span>Управление</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="main-nav">
+                <div class="nav-tabs" id="navTabs">
+                    <!-- Tabs will be generated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Добро пожаловать в Торговый зал</h1>
+            <p>Широкий ассортимент товаров по выгодным ценам. Быстрая доставка и гарантия качества.</p>
+            <button class="btn btn-primary" id="catalogBtn">
+                <i class="fas fa-shopping-bag"></i>
+                Перейти к покупкам
+            </button>
+            <button class="btn btn-outline" id="promoBtn">
+                <i class="fas fa-percentage"></i>
+                Акции и скидки
+            </button>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Products Section -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title" id="currentCategory">Все товары</h2>
+                <a href="#" class="view-all" id="viewAllBtn">
+                    Показать все
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            <div class="products-grid" id="productsContainer">
+                <!-- Products will be loaded by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Admin Panel (Initially Hidden) -->
+        <section class="admin-panel" id="adminPanel" style="display: none;">
+            <h2>Управление каталогом товаров</h2>
+            <div class="admin-form" id="productForm">
+                <div class="form-group">
+                    <label for="productName">Название товара</label>
+                    <input type="text" id="productName" placeholder="Введите название">
+                </div>
+                <div class="form-group">
+                    <label for="productCategory">Категория</label>
+                    <select id="productCategory">
+                        <!-- Categories will be populated by JavaScript -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="productPrice">Цена</label>
+                    <input type="number" id="productPrice" placeholder="Введите цену">
+                </div>
+                <div class="form-group">
+                    <label for="productOldPrice">Старая цена (необязательно)</label>
+                    <input type="number" id="productOldPrice" placeholder="Введите старую цену">
+                </div>
+                <div class="form-group">
+                    <label for="productRating">Рейтинг (0-5)</label>
+                    <input type="number" id="productRating" min="0" max="5" step="0.1" placeholder="0-5">
+                </div>
+                <div class="form-group">
+                    <label for="productReviews">Количество отзывов</label>
+                    <input type="number" id="productReviews" placeholder="Количество отзывов">
+                </div>
+                <div class="form-group">
+                    <label for="productBadge">Бейдж (необязательно)</label>
+                    <select id="productBadge">
+                        <option value="">Нет</option>
+                        <option value="NEW">Новинка</option>
+                        <option value="HOT">Хит</option>
+                        <option value="SALE">Распродажа</option>
+                    </select>
+                </div>
+                <div class="form-group full-width">
+                    <label for="productDescription">Описание товара</label>
+                    <textarea id="productDescription" rows="3" placeholder="Введите описание товара"></textarea>
+                </div>
+                <div class="form-group full-width">
+                    <label for="productImage">URL изображения</label>
+                    <input type="text" id="productImage" placeholder="Введите URL изображения">
+                </div>
+            </div>
+            <div class="admin-actions">
+                <button class="btn btn-primary" id="addProductBtn">
+                    <i class="fas fa-plus"></i>
+                    Добавить товар
+                </button>
+                <button class="btn" id="clearCatalogBtn" style="background: var(--accent); color: white;">
+                    <i class="fas fa-trash"></i>
+                    Очистить каталог
+                </button>
+                <button class="btn" id="closeAdminBtn" style="background: var(--text-secondary); color: white;">
+                    <i class="fas fa-times"></i>
+                    Закрыть
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Торговый зал</h3>
+                    <p>Интернет-магазин с широким ассортиментом товаров. Качество, надежность и выгодные цены.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-vk"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Категории</h3>
+                    <ul class="footer-links" id="footerCategories">
+                        <!-- Categories will be populated by JavaScript -->
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Помощь</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Доставка и оплата</a></li>
+                        <li><a href="#">Возврат товара</a></li>
+                        <li><a href="#">Гарантия</a></li>
+                        <li><a href="#">Частые вопросы</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Москва, ул. Торговая, 15</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> +7 (495) 123-45-67</a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> info@torgoviy-zal.ru</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> Пн-Пт: 9:00-21:00</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Торговый зал. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Корзина покупок</h2>
+                <button class="close-modal" id="closeCartModal">&times;</button>
+            </div>
+            <div id="cartItemsContainer" style="padding: 20px;">
+                <!-- Cart items will be loaded by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Wishlist Modal -->
+    <div class="modal" id="wishlistModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Избранное</h2>
+                <button class="close-modal" id="closeWishlistModal">&times;</button>
+            </div>
+            <div id="wishlistItemsContainer" style="padding: 20px;">
+                <!-- Wishlist items will be loaded by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Main Application Class
+        class TorgoviyZal {
+            constructor() {
+                this.state = {
+                    cart: [],
+                    wishlist: [],
+                    products: [],
+                    categories: ['Все товары', 'Электроника', 'Одежда', 'Дом и сад', 'Красота', 'Спорт'],
+                    currentCategory: 'Все товары',
+                    theme: localStorage.getItem('theme') || 'light'
+                };
+                
+                this.init();
+            }
+            
+            init() {
+                this.setTheme(this.state.theme);
+                this.renderNavigation();
+                this.renderProducts();
+                this.setupEventListeners();
+                this.loadFromStorage();
+            }
+            
+            setTheme(theme) {
+                this.state.theme = theme;
+                document.body.className = theme === 'dark' ? 'dark-theme' : '';
+                localStorage.setItem('theme', theme);
+                
+                const themeIcon = document.querySelector('#themeToggle i');
+                themeIcon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+            }
+            
+            toggleTheme() {
+                this.setTheme(this.state.theme === 'dark' ? 'light' : 'dark');
+            }
+            
+            renderNavigation() {
+                // Render navigation tabs
+                const navTabs = document.getElementById('navTabs');
+                navTabs.innerHTML = this.state.categories.map(category => `
+                    <div class="nav-tab ${category === this.state.currentCategory ? 'active' : ''}" 
+                         data-category="${category}">
+                        ${category}
+                    </div>
+                `).join('');
+                
+                // Render category dropdown in admin panel
+                const categorySelect = document.getElementById('productCategory');
+                categorySelect.innerHTML = this.state.categories
+                    .filter(cat => cat !== 'Все товары')
+                    .map(category => `<option value="${category}">${category}</option>`)
+                    .join('');
+                
+                // Render footer categories
+                const footerCategories = document.getElementById('footerCategories');
+                footerCategories.innerHTML = this.state.categories
+                    .filter(cat => cat !== 'Все товары')
+                    .map(category => `<li><a href="#">${category}</a></li>`)
+                    .join('');
+            }
+            
+            renderProducts() {
+                const container = document.getElementById('productsContainer');
+                const filteredProducts = this.state.currentCategory === 'Все товары' 
+                    ? this.state.products 
+                    : this.state.products.filter(p => p.category === this.state.currentCategory);
+                
+                if (filteredProducts.length === 0) {
+                    container.innerHTML = `
+                        <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--text-secondary);">
+                            <i class="fas fa-box-open" style="font-size: 48px; margin-bottom: 20px; opacity: 0.5;"></i>
+                            <h3>Товары не найдены</h3>
+                            <p>Добавьте товары через панель управления</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                container.innerHTML = filteredProducts.map(product => this.createProductHTML(product)).join('');
+            }
+            
+            createProductHTML(product) {
+                const discount = product.oldPrice ? 
+                    Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100) : null;
+                
+                return `
+                    <div class="product-card" data-product-id="${product.id}">
+                        ${product.badge ? `<div class="product-badge">${product.badge}</div>` : ''}
+                        <div class="product-image">
+                            ${product.image ? 
+                                `<img src="${product.image}" alt="${product.name}" onerror="this.style.display='none'">` : 
+                                `<i class="fas fa-box" style="font-size: 60px; color: var(--text-secondary);"></i>`
+                            }
+                            <div class="product-actions">
+                                <button class="action-icon ${product.inWishlist ? 'active' : ''}" 
+                                        onclick="app.toggleWishlist(${product.id})">
+                                    <i class="${product.inWishlist ? 'fas' : 'far'} fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">${product.name}</h3>
+                            <div class="product-rating">
+                                <div class="stars">
+                                    ${this.renderStars(product.rating)}
+                                </div>
+                                <div class="rating-count">(${product.reviews})</div>
+                            </div>
+                            <div class="product-price">
+                                <div class="current-price">${this.formatPrice(product.price)}</div>
+                                ${product.oldPrice ? `
+                                    <div class="old-price">${this.formatPrice(product.oldPrice)}</div>
+                                    <div class="discount">-${discount}%</div>
+                                ` : ''}
+                            </div>
+                            <button class="add-to-cart ${product.inCart ? 'added' : ''}" 
+                                    onclick="app.addToCart(${product.id})">
+                                <i class="fas fa-${product.inCart ? 'check' : 'shopping-cart'}"></i>
+                                ${product.inCart ? 'В корзине' : 'В корзину'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            renderStars(rating) {
+                let stars = '';
+                const fullStars = Math.floor(rating);
+                const hasHalfStar = rating % 1 >= 0.5;
+                
+                for (let i = 0; i < fullStars; i++) {
+                    stars += '<i class="fas fa-star"></i>';
+                }
+                
+                if (hasHalfStar) {
+                    stars += '<i class="fas fa-star-half-alt"></i>';
+                }
+                
+                const emptyStars = 5 - Math.ceil(rating);
+                for (let i = 0; i < emptyStars; i++) {
+                    stars += '<i class="far fa-star"></i>';
+                }
+                
+                return stars;
+            }
+            
+            formatPrice(price) {
+                return new Intl.NumberFormat('ru-RU').format(price) + ' ₽';
+            }
+            
+            // Product Management
+            addProduct(productData) {
+                // Валидация данных
+                if (!productData.name || !productData.category || !productData.price) {
+                    this.showToast('Заполните обязательные поля', 'error');
+                    return;
+                }
+                
+                if (productData.price < 0) {
+                    this.showToast('Цена не может быть отрицательной', 'error');
+                    return;
+                }
+                
+                if (productData.oldPrice && productData.oldPrice < 0) {
+                    this.showToast('Старая цена не может быть отрицательной', 'error');
+                    return;
+                }
+                
+                if (productData.rating < 0 || productData.rating > 5) {
+                    this.showToast('Рейтинг должен быть от 0 до 5', 'error');
+                    return;
+                }
+                
+                const newProduct = {
+                    id: Date.now(),
+                    name: productData.name,
+                    category: productData.category,
+                    price: parseInt(productData.price),
+                    oldPrice: productData.oldPrice ? parseInt(productData.oldPrice) : null,
+                    rating: parseFloat(productData.rating) || 0,
+                    reviews: parseInt(productData.reviews) || 0,
+                    badge: productData.badge || null,
+                    description: productData.description || '',
+                    image: productData.image || null,
+                    inWishlist: false,
+                    inCart: false
+                };
+                
+                this.state.products.push(newProduct);
+                this.saveToStorage();
+                this.renderProducts();
+                this.showToast('Товар успешно добавлен', 'success');
+            }
+            
+            clearCatalog() {
+                this.state.products = [];
+                // Также очищаем корзину и избранное
+                this.state.cart = [];
+                this.state.wishlist = [];
+                this.saveToStorage();
+                this.renderProducts();
+                this.updateCounters();
+                this.showToast('Каталог очищен', 'success');
+            }
+            
+            // Cart functionality
+            addToCart(productId) {
+                const product = this.state.products.find(p => p.id === productId);
+                if (!product) return;
+                
+                const existingItem = this.state.cart.find(item => item.id === productId);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    this.state.cart.push({
+                        ...product,
+                        quantity: 1
+                    });
+                    product.inCart = true;
+                }
+                
+                this.updateCounters();
+                this.saveToStorage();
+                this.renderProducts();
+                this.showToast(`"${product.name}" добавлен в корзину`, 'success');
+            }
+            
+            removeFromCart(productId) {
+                this.state.cart = this.state.cart.filter(item => item.id !== productId);
+                const product = this.state.products.find(p => p.id === productId);
+                if (product) product.inCart = false;
+                
+                this.updateCounters();
+                this.saveToStorage();
+                this.renderProducts();
+            }
+            
+            // Wishlist functionality
+            toggleWishlist(productId) {
+                const product = this.state.products.find(p => p.id === productId);
+                if (!product) return;
+                
+                if (product.inWishlist) {
+                    this.removeFromWishlist(productId);
+                } else {
+                    this.addToWishlist(product);
+                }
+            }
+            
+            addToWishlist(product) {
+                this.state.wishlist.push(product);
+                product.inWishlist = true;
+                this.updateCounters();
+                this.saveToStorage();
+                this.renderProducts();
+                this.showToast(`"${product.name}" добавлен в избранное`, 'success');
+            }
+            
+            removeFromWishlist(productId) {
+                this.state.wishlist = this.state.wishlist.filter(item => item.id !== productId);
+                const product = this.state.products.find(p => p.id === productId);
+                if (product) product.inWishlist = false;
+                
+                this.updateCounters();
+                this.saveToStorage();
+                this.renderProducts();
+            }
+            
+            // Utility methods
+            updateCounters() {
+                document.getElementById('cartCount').textContent = 
+                    this.state.cart.reduce((sum, item) => sum + item.quantity, 0);
+                document.getElementById('wishlistCount').textContent = this.state.wishlist.length;
+            }
+            
+            showToast(message, type = 'success') {
+                const toast = document.getElementById('toast');
+                toast.textContent = message;
+                toast.className = `toast ${type}`;
+                toast.classList.add('show');
+                
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            }
+            
+            // Storage management
+            saveToStorage() {
+                localStorage.setItem('torgoviyZal_products', JSON.stringify(this.state.products));
+                localStorage.setItem('torgoviyZal_cart', JSON.stringify(this.state.cart));
+                localStorage.setItem('torgoviyZal_wishlist', JSON.stringify(this.state.wishlist));
+            }
+            
+            loadFromStorage() {
+                const savedProducts = localStorage.getItem('torgoviyZal_products');
+                const savedCart = localStorage.getItem('torgoviyZal_cart');
+                const savedWishlist = localStorage.getItem('torgoviyZal_wishlist');
+                
+                if (savedProducts) this.state.products = JSON.parse(savedProducts);
+                if (savedCart) this.state.cart = JSON.parse(savedCart);
+                if (savedWishlist) this.state.wishlist = JSON.parse(savedWishlist);
+                
+                // Восстанавливаем флаги inCart и inWishlist
+                this.state.products.forEach(product => {
+                    product.inCart = this.state.cart.some(item => item.id === product.id);
+                    product.inWishlist = this.state.wishlist.some(item => item.id === product.id);
+                });
+                
+                this.updateCounters();
+                this.renderProducts();
+            }
+            
+            // Event handlers setup
+            setupEventListeners() {
+                // Theme toggle
+                document.getElementById('themeToggle').addEventListener('click', () => {
+                    this.toggleTheme();
+                });
+                
+                // Navigation tabs
+                document.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('nav-tab')) {
+                        const category = e.target.dataset.category;
+                        this.state.currentCategory = category;
+                        document.getElementById('currentCategory').textContent = category;
+                        this.renderNavigation();
+                        this.renderProducts();
+                    }
+                });
+                
+                // Admin panel
+                document.getElementById('adminBtn').addEventListener('click', () => {
+                    const adminPanel = document.getElementById('adminPanel');
+                    adminPanel.style.display = adminPanel.style.display === 'none' ? 'block' : 'none';
+                });
+                
+                document.getElementById('closeAdminBtn').addEventListener('click', () => {
+                    document.getElementById('adminPanel').style.display = 'none';
+                });
+                
+                // Add product
+                document.getElementById('addProductBtn').addEventListener('click', () => {
+                    this.handleAddProduct();
+                });
+                
+                // Clear catalog
+                document.getElementById('clearCatalogBtn').addEventListener('click', () => {
+                    if (confirm('Вы уверены, что хотите очистить весь каталог?')) {
+                        this.clearCatalog();
+                    }
+                });
+                
+                // Modal controls
+                document.getElementById('cartBtn').addEventListener('click', () => {
+                    this.openCartModal();
+                });
+                
+                document.getElementById('wishlistBtn').addEventListener('click', () => {
+                    this.openWishlistModal();
+                });
+                
+                document.getElementById('closeCartModal').addEventListener('click', () => {
+                    this.closeCartModal();
+                });
+                
+                document.getElementById('closeWishlistModal').addEventListener('click', () => {
+                    this.closeWishlistModal();
+                });
+                
+                // Search functionality
+                document.getElementById('searchBtn').addEventListener('click', () => {
+                    this.performSearch();
+                });
+                
+                document.getElementById('searchInput').addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        this.performSearch();
+                    }
+                });
+                
+                // Close modals on outside click
+                window.addEventListener('click', (e) => {
+                    if (e.target === document.getElementById('cartModal')) {
+                        this.closeCartModal();
+                    }
+                    if (e.target === document.getElementById('wishlistModal')) {
+                        this.closeWishlistModal();
+                    }
+                });
+            }
+            
+            handleAddProduct() {
+                const formData = {
+                    name: document.getElementById('productName').value,
+                    category: document.getElementById('productCategory').value,
+                    price: document.getElementById('productPrice').value,
+                    oldPrice: document.getElementById('productOldPrice').value,
+                    rating: document.getElementById('productRating').value,
+                    reviews: document.getElementById('productReviews').value,
+                    badge: document.getElementById('productBadge').value,
+                    description: document.getElementById('productDescription').value,
+                    image: document.getElementById('productImage').value
+                };
+                
+                this.addProduct(formData);
+                
+                // Clear form
+                document.getElementById('productForm').reset();
+            }
+            
+            performSearch() {
+                const query = document.getElementById('searchInput').value.trim().toLowerCase();
+                if (!query) {
+                    this.renderProducts();
+                    return;
+                }
+                
+                const filteredProducts = this.state.products.filter(product => 
+                    product.name.toLowerCase().includes(query) ||
+                    product.description.toLowerCase().includes(query) ||
+                    product.category.toLowerCase().includes(query)
+                );
+                
+                const container = document.getElementById('productsContainer');
+                
+                if (filteredProducts.length === 0) {
+                    container.innerHTML = `
+                        <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--text-secondary);">
+                            <i class="fas fa-search" style="font-size: 48px; margin-bottom: 20px; opacity: 0.5;"></i>
+                            <h3>По запросу "${query}" ничего не найдено</h3>
+                            <p>Попробуйте изменить поисковый запрос</p>
+                        </div>
+                    `;
+                } else {
+                    container.innerHTML = filteredProducts.map(product => this.createProductHTML(product)).join('');
+                }
+            }
+            
+            openCartModal() {
+                document.getElementById('cartModal').style.display = 'flex';
+                this.renderCartModal();
+            }
+            
+            closeCartModal() {
+                document.getElementById('cartModal').style.display = 'none';
+            }
+            
+            openWishlistModal() {
+                document.getElementById('wishlistModal').style.display = 'flex';
+                this.renderWishlistModal();
+            }
+            
+            closeWishlistModal() {
+                document.getElementById('wishlistModal').style.display = 'none';
+            }
+            
+            renderCartModal() {
+                const container = document.getElementById('cartItemsContainer');
+                
+                if (this.state.cart.length === 0) {
+                    container.innerHTML = `
+                        <div style="text-align: center; color: var(--text-secondary);">
+                            <i class="fas fa-shopping-cart" style="font-size: 48px; margin-bottom: 20px; opacity: 0.5;"></i>
+                            <h3 style="margin-bottom: 10px;">Корзина пуста</h3>
+                            <p>Добавьте товары из каталога</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                const total = this.state.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                
+                container.innerHTML = `
+                    <div style="max-height: 300px; overflow-y: auto;">
+                        ${this.state.cart.map(item => `
+                            <div style="display: flex; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--border);">
+                                <div style="width: 50px; height: 50px; background: var(--background); border-radius: 4px; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                                    ${item.image ? 
+                                        `<img src="${item.image}" alt="${item.name}" style="max-width: 80%; max-height: 80%;" onerror="this.style.display='none'">` : 
+                                        `<i class="fas fa-box" style="color: var(--text-secondary);"></i>`
+                                    }
+                                </div>
+                                <div style="flex: 1;">
+                                    <div style="font-weight: 600; margin-bottom: 5px;">${item.name}</div>
+                                    <div style="color: var(--primary); font-weight: 700;">${this.formatPrice(item.price)}</div>
+                                    <div style="display: flex; align-items: center; gap: 10px; margin-top: 10px;">
+                                        <button onclick="app.updateCartQuantity(${item.id}, -1)" style="width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--border); background: var(--background); display: flex; align-items: center; justify-content: center;">-</button>
+                                        <span style="font-weight: 600;">${item.quantity}</span>
+                                        <button onclick="app.updateCartQuantity(${item.id}, 1)" style="width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--border); background: var(--background); display: flex; align-items: center; justify-content: center;">+</button>
+                                    </div>
+                                </div>
+                                <button onclick="app.removeFromCart(${item.id})" style="background: none; border: none; color: var(--accent); cursor: pointer; padding: 8px;">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div style="padding: 20px 0 0; border-top: 1px solid var(--border);">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <span style="font-weight: 600;">Итого:</span>
+                            <span style="font-size: 18px; font-weight: 700; color: var(--primary);">${this.formatPrice(total)}</span>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;" onclick="app.checkout()">
+                            <i class="fas fa-credit-card"></i>
+                            Оформить заказ
+                        </button>
+                    </div>
+                `;
+            }
+            
+            renderWishlistModal() {
+                const container = document.getElementById('wishlistItemsContainer');
+                
+                if (this.state.wishlist.length === 0) {
+                    container.innerHTML = `
+                        <div style="text-align: center; color: var(--text-secondary);">
+                            <i class="far fa-heart" style="font-size: 48px; margin-bottom: 20px; opacity: 0.5;"></i>
+                            <h3 style="margin-bottom: 10px;">В избранном пусто</h3>
+                            <p>Добавьте товары, которые вам понравились</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                container.innerHTML = `
+                    <div style="max-height: 300px; overflow-y: auto;">
+                        ${this.state.wishlist.map(item => `
+                            <div style="display: flex; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--border);">
+                                <div style="width: 50px; height: 50px; background: var(--background); border-radius: 4px; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                                    ${item.image ? 
+                                        `<img src="${item.image}" alt="${item.name}" style="max-width: 80%; max-height: 80%;" onerror="this.style.display='none'">` : 
+                                        `<i class="fas fa-box" style="color: var(--text-secondary);"></i>`
+                                    }
+                                </div>
+                                <div style="flex: 1;">
+                                    <div style="font-weight: 600; margin-bottom: 5px;">${item.name}</div>
+                                    <div style="color: var(--primary); font-weight: 700;">${this.formatPrice(item.price)}</div>
+                                </div>
+                                <div style="display: flex; gap: 10px;">
+                                    <button onclick="app.addToCart(${item.id})" style="width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: var(--background); display: flex; align-items: center; justify-content: center; color: var(--primary);">
+                                        <i class="fas fa-cart-plus"></i>
+                                    </button>
+                                    <button onclick="app.removeFromWishlist(${item.id})" style="width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: var(--background); display: flex; align-items: center; justify-content: center; color: var(--accent);">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div style="padding: 20px 0 0; border-top: 1px solid var(--border);">
+                        <button class="btn" style="width: 100%; background: var(--accent); color: white;" onclick="app.clearWishlist()">
+                            <i class="fas fa-trash"></i>
+                            Очистить избранное
+                        </button>
+                    </div>
+                `;
+            }
+            
+            updateCartQuantity(productId, change) {
+                const item = this.state.cart.find(item => item.id === productId);
+                if (!item) return;
+                
+                item.quantity += change;
+                
+                if (item.quantity <= 0) {
+                    this.removeFromCart(productId);
+                } else {
+                    this.updateCounters();
+                    this.saveToStorage();
+                    this.renderCartModal();
+                }
+            }
+            
+            checkout() {
+                if (this.state.cart.length === 0) {
+                    this.showToast('Корзина пуста', 'error');
+                    return;
+                }
+                
+                const total = this.state.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                this.showToast(`Заказ оформлен! Сумма: ${this.formatPrice(total)}`, 'success');
+                
+                // Clear cart
+                this.state.cart.forEach(item => {
+                    const product = this.state.products.find(p => p.id === item.id);
+                    if (product) product.inCart = false;
+                });
+                this.state.cart = [];
+                this.updateCounters();
+                this.saveToStorage();
+                this.closeCartModal();
+                this.renderProducts();
+            }
+            
+            clearWishlist() {
+                this.state.wishlist.forEach(item => {
+                    const product = this.state.products.find(p => p.id === item.id);
+                    if (product) product.inWishlist = false;
+                });
+                this.state.wishlist = [];
+                this.updateCounters();
+                this.saveToStorage();
+                this.renderWishlistModal();
+                this.renderProducts();
+                this.showToast('Избранное очищено', 'success');
+            }
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', () => {
+            window.app = new TorgoviyZal();
+        });
+    </script>
+</body>
+</html>
